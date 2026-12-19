@@ -1,0 +1,80 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": [],
+      "authorship_tag": "ABX9TyOWjaJrsmTTQq0CGt8vNaod",
+      "include_colab_link": true
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "view-in-github",
+        "colab_type": "text"
+      },
+      "source": [
+        "<a href=\"https://colab.research.google.com/github/mssr1509/scartch-neural-net/blob/main/neural-net\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 1,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "sm5pG9FTr-BB",
+        "outputId": "d8d9ff4d-f527-45de-db0a-133180130dc2"
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "[[0.004]\n",
+            " [0.995]\n",
+            " [0.995]\n",
+            " [0.004]]\n"
+          ]
+        }
+      ],
+      "source": [
+        "import numpy as np\n",
+        "X=np.array([(0,0),[0,1],[1,0],[1,1]])\n",
+        "y=np.array([[0],[1],[1],[0]])\n",
+        "rng=np.random.default_rng(32)\n",
+        "W=rng.normal(size=(2,2))\n",
+        "v=rng.normal(size=(2,1))\n",
+        "b=c=0.\n",
+        "def sig(x):return 1/(1+np.exp(-x))\n",
+        "for _ in range(5000):\n",
+        "    h=sig(X@W+b)\n",
+        "    p=sig(h@v+c)\n",
+        "    d=(p-y)/4\n",
+        "    g=(d@v.T)*h*(1-h)\n",
+        "    v,c=v-h.T@d,c-d.sum()\n",
+        "    W,b=W-X.T@g,b-g.sum(0)\n",
+        "print(sig(sig(X@W+b)@v+c).round(3))"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [],
+      "metadata": {
+        "id": "xlZ6EXc2sBEH"
+      },
+      "execution_count": null,
+      "outputs": []
+    }
+  ]
+}
